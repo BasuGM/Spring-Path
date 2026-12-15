@@ -1,0 +1,888 @@
+{
+  "phases": [
+    {
+      "id": "1",
+      "name": "Backend foundation",
+      "date": "Dec 2026 – Jan 2027",
+      "goal": "Become comfortable owning a transactional Spring service."
+    },
+    {
+      "id": "2",
+      "name": "Distributed systems",
+      "date": "Feb – Mar 2027",
+      "goal": "Build LedgerLoop and learn to handle failure and duplicate delivery."
+    },
+    {
+      "id": "3",
+      "name": "Frontend depth + security",
+      "date": "Apr – May 2027",
+      "goal": "Ship Gridline and Gatekeep, with real accessibility and security tests."
+    },
+    {
+      "id": "4",
+      "name": "Production engineering",
+      "date": "Jun – Jul 2027",
+      "goal": "Deploy, instrument, benchmark and recover systems."
+    },
+    {
+      "id": "5",
+      "name": "Workplace ownership",
+      "date": "Aug – Sep 2027",
+      "goal": "Seek legitimate end-to-end responsibility and measure outcomes."
+    },
+    {
+      "id": "6",
+      "name": "Evidence + interviews",
+      "date": "Oct – Nov 2027",
+      "goal": "Turn verified achievements into a credible resume and interview stories."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "name": "Java 21 language & concurrency",
+      "track": "Java",
+      "hours": 16,
+      "type": "Portfolio / learning",
+      "action": "Practice records, collections, generics, streams, executors, CompletableFuture and virtual threads.",
+      "criteria": "Build a bounded concurrent I/O exercise; compare platform and virtual threads, document limitations.",
+      "phase": "1"
+    },
+    {
+      "id": "T02",
+      "name": "Spring Boot service from scratch",
+      "track": "Java",
+      "hours": 20,
+      "type": "Portfolio / learning",
+      "action": "Create REST endpoints using Spring MVC, validation, error handling, DI and OpenAPI. Extend your incident-management project or start a clean module.",
+      "criteria": "API contract, integration tests, structured errors, pagination and a documented design.",
+      "phase": "1"
+    },
+    {
+      "id": "T03",
+      "name": "PostgreSQL and Flyway",
+      "track": "Data",
+      "hours": 18,
+      "type": "Portfolio / learning",
+      "action": "Model relational data; write migrations, constraints, indexes and keyset pagination.",
+      "criteria": "Use EXPLAIN ANALYZE on a seeded dataset; record before/after plans and latency.",
+      "phase": "1"
+    },
+    {
+      "id": "T04",
+      "name": "Transactions and optimistic locking",
+      "track": "Data",
+      "hours": 14,
+      "type": "Portfolio / learning",
+      "action": "Reproduce a concurrent double approval and fix it with transaction boundaries, @Version and safe retries.",
+      "criteria": "A deterministic integration test demonstrates no double approval under concurrent requests.",
+      "phase": "1"
+    },
+    {
+      "id": "T05",
+      "name": "Java test suite",
+      "track": "Testing",
+      "hours": 15,
+      "type": "Portfolio / learning",
+      "action": "Use JUnit 5, Mockito and Testcontainers with PostgreSQL; practice test-first development.",
+      "criteria": "CI runs unit and integration tests against a real disposable database.",
+      "phase": "1"
+    },
+    {
+      "id": "T06",
+      "name": "Request backend work at your job",
+      "track": "Ownership",
+      "hours": 4,
+      "type": "Workplace",
+      "action": "Ask the lead for a Java/backend ticket, pairing, design review or API ownership. Do not assume the current team uses Java.",
+      "criteria": "Record agreed scope and opportunity; if unavailable seek a compatible internal or external role.",
+      "phase": "1"
+    },
+    {
+      "id": "T07",
+      "name": "Modern React + TypeScript audit",
+      "track": "Frontend",
+      "hours": 10,
+      "type": "Portfolio / learning",
+      "action": "Review React 19, Next.js boundaries, ES2023, TanStack Query, Zustand, React Hook Form and Zod.",
+      "criteria": "Implement one typed form and data fetching flow; explain caching and rendering choices.",
+      "phase": "1"
+    },
+    {
+      "id": "T08",
+      "name": "Kafka fundamentals",
+      "track": "Data",
+      "hours": 16,
+      "type": "Portfolio / learning",
+      "action": "Run Kafka locally; learn partition keys, consumer groups, offset commits, replay and ordering.",
+      "criteria": "Show partition ordering, consumer rebalance and restart behavior with a reproducible script.",
+      "phase": "2"
+    },
+    {
+      "id": "T09",
+      "name": "LedgerLoop: outbox + idempotency",
+      "track": "Data",
+      "hours": 26,
+      "type": "Portfolio / learning",
+      "action": "Create payment, ledger and outbox tables in PostgreSQL; publish Kafka events and deduplicate consumers.",
+      "criteria": "Kill the publisher between delivery and acknowledgment; no duplicate ledger entries after restart.",
+      "phase": "2"
+    },
+    {
+      "id": "T10",
+      "name": "LedgerLoop: saga and reconciliation",
+      "track": "Data",
+      "hours": 22,
+      "type": "Portfolio / learning",
+      "action": "Build a state machine for payment lifecycle, compensation, reconciliation, dead-letter handling and audited replay.",
+      "criteria": "Prove convergence for duplicate, late and failed events; expose mismatch report.",
+      "phase": "2"
+    },
+    {
+      "id": "T11",
+      "name": "LedgerLoop: operator console",
+      "track": "Frontend",
+      "hours": 16,
+      "type": "Portfolio / learning",
+      "action": "Build Next.js payment search, event timeline, reconciliation and permissioned DLQ replay.",
+      "criteria": "Playwright tests cover search, failure, replay and audit trail.",
+      "phase": "2"
+    },
+    {
+      "id": "T12",
+      "name": "Resilience4j and async queues",
+      "track": "Java",
+      "hours": 16,
+      "type": "Portfolio / learning",
+      "action": "Implement timeouts, circuit breakers, retries with backoff and bulkheads; build a 200k-row async CSV worker with SQS or a clearly labeled local emulator.",
+      "criteria": "Fault injection proves bounded retries and no retry storm; publish import timing and resource usage.",
+      "phase": "2"
+    },
+    {
+      "id": "T13",
+      "name": "SSE streaming console",
+      "track": "Frontend",
+      "hours": 10,
+      "type": "Portfolio / learning",
+      "action": "Stream synthetic carrier events via SSE to React with reconnection, event IDs and bounded client buffers.",
+      "criteria": "Compare polling vs SSE request volume at fixed simulated load; test reconnection.",
+      "phase": "2"
+    },
+    {
+      "id": "T14",
+      "name": "LedgerLoop load and failure tests",
+      "track": "Testing",
+      "hours": 18,
+      "type": "Portfolio / learning",
+      "action": "Use k6 for HTTP event ingestion; measure Kafka consumer processing independently. Inject broker and process failure.",
+      "criteria": "Report hardware, duration, throughput, error rate, lag, duplicate count; aim for 2,000 events/s, report actual.",
+      "phase": "2"
+    },
+    {
+      "id": "T15",
+      "name": "Gridline: virtualized grid",
+      "track": "Frontend",
+      "hours": 24,
+      "type": "Portfolio / learning",
+      "action": "Build headless TypeScript grid using TanStack Virtual, pinned/resized columns, server filtering and inline editing.",
+      "criteria": "Run 50k and 100k row benchmarks; capture frame times, DOM count and gzipped bundle size.",
+      "phase": "3"
+    },
+    {
+      "id": "T16",
+      "name": "Gridline: accessibility",
+      "track": "Frontend",
+      "hours": 16,
+      "type": "Portfolio / learning",
+      "action": "Implement WAI-ARIA grid keyboard navigation, focus management, announcements, contrast and reduced motion.",
+      "criteria": "Automated axe checks plus manual VoiceOver and NVDA (if available); document untested cases and WCAG scope.",
+      "phase": "3"
+    },
+    {
+      "id": "T17",
+      "name": "Gridline: design system",
+      "track": "Frontend",
+      "hours": 18,
+      "type": "Portfolio / learning",
+      "action": "Create design tokens, Storybook stories and reusable components; expand based on actual needs.",
+      "criteria": "Document components and accessibility states; visual and interaction checks run on PRs.",
+      "phase": "3"
+    },
+    {
+      "id": "T18",
+      "name": "Performance: Web Vitals",
+      "track": "Frontend",
+      "hours": 12,
+      "type": "Portfolio / learning",
+      "action": "Profile INP/LCP, React rerenders and JS bundle; optimize code splitting and caching.",
+      "criteria": "Record reproducible baseline and after measurements; distinguish lab results from field p75.",
+      "phase": "3"
+    },
+    {
+      "id": "T19",
+      "name": "Gatekeep: OAuth/OIDC + BFF",
+      "track": "Security",
+      "hours": 26,
+      "type": "Portfolio / learning",
+      "action": "Implement Spring Authorization Server and Spring Security with Next.js token-holding BFF; authorization code + PKCE, refresh rotation.",
+      "criteria": "Test session expiry, token replay, CSRF and secure cookie behavior. Never invent a security protocol.",
+      "phase": "3"
+    },
+    {
+      "id": "T20",
+      "name": "Gatekeep: multi-tenant auth",
+      "track": "Security",
+      "hours": 22,
+      "type": "Portfolio / learning",
+      "action": "Implement tenant isolation, RBAC + attribute policies, Redis rate limiting and append-only audit events.",
+      "criteria": "Integration tests prove cross-tenant reads/writes and privilege escalation are rejected.",
+      "phase": "3"
+    },
+    {
+      "id": "T21",
+      "name": "Threat modeling & encryption",
+      "track": "Security",
+      "hours": 12,
+      "type": "Portfolio / learning",
+      "action": "Create a threat model, protect sensitive fields using established cryptographic libraries, keep secrets out of source.",
+      "criteria": "Document key handling and threat mitigations; run security tests and distinguish self-review from a pentest.",
+      "phase": "3"
+    },
+    {
+      "id": "T22",
+      "name": "Contract + end-to-end testing",
+      "track": "Testing",
+      "hours": 14,
+      "type": "Portfolio / learning",
+      "action": "Generate TypeScript clients from OpenAPI; add Pact where useful, Vitest/RTL and Playwright.",
+      "criteria": "CI detects incompatible API changes and covers critical user flows.",
+      "phase": "3"
+    },
+    {
+      "id": "T23",
+      "name": "Docker and CI/CD",
+      "track": "Operations",
+      "hours": 14,
+      "type": "Portfolio / learning",
+      "action": "Containerize services with health checks, multi-stage builds, pinned versions and GitHub Actions.",
+      "criteria": "Reproducible local startup, build/test workflow, release artifacts and rollback instructions.",
+      "phase": "4"
+    },
+    {
+      "id": "T24",
+      "name": "Kubernetes + Helm",
+      "track": "Operations",
+      "hours": 22,
+      "type": "Portfolio / learning",
+      "action": "Deploy services to a local cluster; configure resource requests, readiness, secrets, rolling updates and Helm charts.",
+      "criteria": "Demonstrate deployment, failed rollout and rollback; do not imply this is EKS experience.",
+      "phase": "4"
+    },
+    {
+      "id": "T25",
+      "name": "AWS and Terraform",
+      "track": "Operations",
+      "hours": 22,
+      "type": "Portfolio / learning",
+      "action": "Provision a small, budget-controlled environment; explore EKS, RDS, ElastiCache, S3, CloudFront and SQS. Use local equivalents where cost prohibits actual deployment.",
+      "criteria": "Terraform plan, scoped IAM, cost estimate, teardown and actual deployment record for services used.",
+      "phase": "4"
+    },
+    {
+      "id": "T26",
+      "name": "OpenTelemetry + Grafana",
+      "track": "Operations",
+      "hours": 20,
+      "type": "Portfolio / learning",
+      "action": "Trace browser → BFF/API → Kafka consumers; configure Prometheus metrics, Grafana dashboard and SLO alerts.",
+      "criteria": "Trace a payment end to end; trigger a synthetic incident and measure detection/recovery.",
+      "phase": "4"
+    },
+    {
+      "id": "T27",
+      "name": "Java 21 upgrade and JVM tuning",
+      "track": "Java",
+      "hours": 18,
+      "type": "Portfolio / learning",
+      "action": "Upgrade a Java 17 service; use JFR, GC logs and controlled virtual-thread benchmarks.",
+      "criteria": "Compare throughput, CPU, memory and p99 GC pauses using identical workload and hardware.",
+      "phase": "4"
+    },
+    {
+      "id": "T28",
+      "name": "Analytics API performance",
+      "track": "Data",
+      "hours": 18,
+      "type": "Portfolio / learning",
+      "action": "Build summary tables, keyset pagination and Redis cache with invalidation and nightly reconciliation.",
+      "criteria": "Load test fixed query mix; measure p95, throughput and correctness against ledger.",
+      "phase": "4"
+    },
+    {
+      "id": "T29",
+      "name": "Own a genuine end-to-end feature",
+      "track": "Ownership",
+      "hours": 8,
+      "type": "Workplace",
+      "action": "Propose a real feature with frontend, backend and data scope; partner with backend engineers if needed.",
+      "criteria": "Approved design, reviewed PRs, release and documented personal contribution. Actual implementation time is separate from study hours.",
+      "phase": "5"
+    },
+    {
+      "id": "T30",
+      "name": "Document production performance",
+      "track": "Ownership",
+      "hours": 6,
+      "type": "Workplace",
+      "action": "Agree on a baseline and success metric; use approved dashboards or anonymized data.",
+      "criteria": "Record real before/after p75 INP/LCP or p95 API latency, traffic, period and caveats.",
+      "phase": "5"
+    },
+    {
+      "id": "T31",
+      "name": "Reliability and on-call",
+      "track": "Ownership",
+      "hours": 6,
+      "type": "Workplace",
+      "action": "Join an authorized support rotation or shadow an incident; propose SLO alerts or runbooks.",
+      "criteria": "Document actual incident responsibilities and review outcome; never invent severity or incident count.",
+      "phase": "5"
+    },
+    {
+      "id": "T32",
+      "name": "Lead design and mentoring",
+      "track": "Ownership",
+      "hours": 8,
+      "type": "Workplace",
+      "action": "Write an RFC/ADR with alternatives and trade-offs, facilitate reviews, mentor colleagues.",
+      "criteria": "Design approved, feedback addressed, documented mentorship activity; promotions only if confirmed.",
+      "phase": "5"
+    },
+    {
+      "id": "T33",
+      "name": "Improve engineering delivery",
+      "track": "Ownership",
+      "hours": 6,
+      "type": "Workplace",
+      "action": "Find a CI or regression-testing bottleneck and introduce a small improvement with team approval.",
+      "criteria": "Compare actual CI time, deployment frequency, failures or coverage using agreed definitions and time windows.",
+      "phase": "5"
+    },
+    {
+      "id": "T34",
+      "name": "Build domain impact evidence",
+      "track": "Ownership",
+      "hours": 6,
+      "type": "Workplace",
+      "action": "Partner with product/QA to measure adoption, support-ticket change, workflow outcomes or customer pain.",
+      "criteria": "Only record figures approved for public resume use; use qualitative impact if numbers unavailable.",
+      "phase": "5"
+    },
+    {
+      "id": "T35",
+      "name": "Publish three project case studies",
+      "track": "Ownership",
+      "hours": 16,
+      "type": "Portfolio / learning",
+      "action": "Write READMEs, diagrams, trade-offs, reproducible tests, benchmark scripts and known limitations.",
+      "criteria": "Each repo has working setup, CI and measured results, clearly labeled synthetic/local where relevant.",
+      "phase": "6"
+    },
+    {
+      "id": "T36",
+      "name": "System design interview practice",
+      "track": "Ownership",
+      "hours": 24,
+      "type": "Portfolio / learning",
+      "action": "Practice payment reconciliation, approvals, multi-tenant authorization, analytics and real-time shipment tracking.",
+      "criteria": "Six timed design reviews; cover capacity estimates, consistency, failure modes, security and observability.",
+      "phase": "6"
+    },
+    {
+      "id": "T37",
+      "name": "Java/backend interview drills",
+      "track": "Java",
+      "hours": 18,
+      "type": "Portfolio / learning",
+      "action": "Practice SQL, Java concurrency, Spring transactions, Kafka delivery guarantees and debugging.",
+      "criteria": "Solve exercises without AI assistance, explain failure scenarios, and review missed questions.",
+      "phase": "6"
+    },
+    {
+      "id": "T38",
+      "name": "DSA and coding interviews",
+      "track": "Ownership",
+      "hours": 24,
+      "type": "Portfolio / learning",
+      "action": "Practice arrays, sliding windows, graphs, trees, heaps, binary search and dynamic programming.",
+      "criteria": "Timed mixed problems; record solutions, complexity and recurring gaps.",
+      "phase": "6"
+    },
+    {
+      "id": "T39",
+      "name": "Resume rewrite and applications",
+      "track": "Ownership",
+      "hours": 12,
+      "type": "Workplace",
+      "action": "Replace every fictional employer, timeline, scale and metric with actual evidence; target senior React + Java roles.",
+      "criteria": "Resume claims pass evidence audit; retain portfolio and work experience as separate sections.",
+      "phase": "6"
+    }
+  ],
+  "skills": [
+    {
+      "track": "Frontend",
+      "name": "React 19 / Next.js",
+      "id": "S01"
+    },
+    {
+      "track": "Frontend",
+      "name": "TypeScript / ES2023 / HTML / CSS",
+      "id": "S02"
+    },
+    {
+      "track": "Frontend",
+      "name": "TanStack Query / Zustand",
+      "id": "S03"
+    },
+    {
+      "track": "Frontend",
+      "name": "React Hook Form / Zod",
+      "id": "S04"
+    },
+    {
+      "track": "Frontend",
+      "name": "TanStack Virtual / performance",
+      "id": "S05"
+    },
+    {
+      "track": "Frontend",
+      "name": "Storybook / design tokens",
+      "id": "S06"
+    },
+    {
+      "track": "Frontend",
+      "name": "WCAG 2.2 AA / accessibility",
+      "id": "S07"
+    },
+    {
+      "track": "Java",
+      "name": "Java 17/21 / concurrency",
+      "id": "S08"
+    },
+    {
+      "track": "Java",
+      "name": "Spring Boot / MVC / validation",
+      "id": "S09"
+    },
+    {
+      "track": "Java",
+      "name": "Spring Data JPA / Hibernate",
+      "id": "S10"
+    },
+    {
+      "track": "Java",
+      "name": "Flyway / OpenAPI",
+      "id": "S11"
+    },
+    {
+      "track": "Java",
+      "name": "Resilience4j",
+      "id": "S12"
+    },
+    {
+      "track": "Java",
+      "name": "Virtual threads / JFR / JVM tuning",
+      "id": "S13"
+    },
+    {
+      "track": "Data",
+      "name": "PostgreSQL / indexing / query plans",
+      "id": "S14"
+    },
+    {
+      "track": "Data",
+      "name": "Transactions / optimistic locking",
+      "id": "S15"
+    },
+    {
+      "track": "Data",
+      "name": "Redis / caching",
+      "id": "S16"
+    },
+    {
+      "track": "Data",
+      "name": "Kafka / outbox / idempotency",
+      "id": "S17"
+    },
+    {
+      "track": "Data",
+      "name": "SQS / async pipelines",
+      "id": "S18"
+    },
+    {
+      "track": "Security",
+      "name": "Spring Security / OAuth / OIDC",
+      "id": "S19"
+    },
+    {
+      "track": "Security",
+      "name": "Spring Authorization Server / BFF",
+      "id": "S20"
+    },
+    {
+      "track": "Security",
+      "name": "Multi-tenant RBAC / ABAC",
+      "id": "S21"
+    },
+    {
+      "track": "Security",
+      "name": "Audit / encryption / rate limits",
+      "id": "S22"
+    },
+    {
+      "track": "Testing",
+      "name": "Vitest / React Testing Library",
+      "id": "S23"
+    },
+    {
+      "track": "Testing",
+      "name": "Playwright / axe",
+      "id": "S24"
+    },
+    {
+      "track": "Testing",
+      "name": "JUnit 5 / Mockito",
+      "id": "S25"
+    },
+    {
+      "track": "Testing",
+      "name": "Testcontainers / Pact",
+      "id": "S26"
+    },
+    {
+      "track": "Testing",
+      "name": "k6 / test-driven development",
+      "id": "S27"
+    },
+    {
+      "track": "Operations",
+      "name": "Docker / GitHub Actions",
+      "id": "S28"
+    },
+    {
+      "track": "Operations",
+      "name": "Kubernetes / Helm",
+      "id": "S29"
+    },
+    {
+      "track": "Operations",
+      "name": "Terraform / AWS IAM",
+      "id": "S30"
+    },
+    {
+      "track": "Operations",
+      "name": "EKS / RDS / ElastiCache",
+      "id": "S31"
+    },
+    {
+      "track": "Operations",
+      "name": "S3 / CloudFront / SQS",
+      "id": "S32"
+    },
+    {
+      "track": "Operations",
+      "name": "OpenTelemetry / Prometheus / Grafana",
+      "id": "S33"
+    },
+    {
+      "track": "Ownership",
+      "name": "System design / ADRs / RFCs",
+      "id": "S34"
+    },
+    {
+      "track": "Ownership",
+      "name": "Code review / mentoring",
+      "id": "S35"
+    },
+    {
+      "track": "Ownership",
+      "name": "On-call / SLOs / postmortems",
+      "id": "S36"
+    },
+    {
+      "track": "Ownership",
+      "name": "Impact measurement / release ownership",
+      "id": "S37"
+    }
+  ],
+  "projects": [
+    {
+      "name": "LedgerLoop",
+      "goal": "Event-driven payments reconciliation",
+      "stack": "Java 21, Spring Boot 3, Kafka, PostgreSQL, Redis, Next.js, Testcontainers, k6, Terraform, AWS",
+      "flow": [
+        "Next.js",
+        "Spring Boot",
+        "PostgreSQL outbox",
+        "Kafka",
+        "ledger consumer",
+        "reconciliation + DLQ"
+      ],
+      "targets": [
+        "2,000 events/s target (local)",
+        "Zero duplicate ledger entries in tested failure cases",
+        "Audited DLQ replay + end-to-end traces"
+      ],
+      "ids": [
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T14",
+        "T23",
+        "T25",
+        "T26",
+        "T28"
+      ]
+    },
+    {
+      "name": "Gridline",
+      "goal": "Accessible high-performance data grid",
+      "stack": "React, TypeScript, TanStack Virtual, Storybook, Vitest, Playwright, axe-core",
+      "flow": [
+        "Headless state",
+        "virtualized viewport",
+        "keyboard/focus layer",
+        "Storybook + CI"
+      ],
+      "targets": [
+        "100,000 rows at 60 fps target",
+        "14 KB gzipped core target",
+        "Keyboard and screen-reader verification"
+      ],
+      "ids": [
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T22"
+      ]
+    },
+    {
+      "name": "Gatekeep",
+      "goal": "Multi-tenant authorization service",
+      "stack": "Spring Boot 3, Spring Authorization Server, Next.js, PostgreSQL, Redis, OpenTelemetry",
+      "flow": [
+        "Browser",
+        "Next.js BFF",
+        "authorization server",
+        "protected API",
+        "tenant policy + audit"
+      ],
+      "targets": [
+        "OIDC + secure BFF with refresh rotation",
+        "Tenant isolation + RBAC/ABAC tests",
+        "Per-tenant rate limits + append-only audit"
+      ],
+      "ids": [
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T26"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "name": "Configurable approval workflow",
+      "type": "Workplace",
+      "target": "300+ customers, 38% fewer tickets, double-approval race fixed.",
+      "path": "Build workflow engine locally; seek real approval feature ownership and track actual adoption/support baseline.",
+      "ids": [
+        "T02",
+        "T04",
+        "T09",
+        "T29",
+        "T34"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Large invoice workspace",
+      "type": "Workplace",
+      "target": "50,000 rows; JS 420 → 275 KB; p75 INP 410 → 160 ms; LCP 3.4 → 2.1 s.",
+      "path": "Gridline proves techniques; real-user measurements and approved traffic window are required for workplace claim.",
+      "ids": [
+        "T15",
+        "T18",
+        "T30"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Spend analytics",
+      "type": "Workplace",
+      "target": "p95 1.8 s → 320 ms at 450 requests/s; nightly reconciliation.",
+      "path": "Build analytics sandbox; collect real metrics only if you own an actual production API.",
+      "ids": [
+        "T03",
+        "T28",
+        "T29",
+        "T30"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Java 21 upgrade",
+      "type": "Workplace",
+      "target": "Six services upgraded; 2.3× throughput; p99 GC 180 → 45 ms.",
+      "path": "Run controlled JFR experiment; do not claim service count or production upgrade unless performed.",
+      "ids": [
+        "T01",
+        "T27",
+        "T29"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Access control",
+      "type": "Workplace",
+      "target": "OIDC/BFF, tenant isolation, encryption, audit; all high-severity pentest findings closed.",
+      "path": "Gatekeep demonstrates controls; employer security and pentest findings need authorized evidence.",
+      "ids": [
+        "T19",
+        "T20",
+        "T21",
+        "T29"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Observability & incident response",
+      "type": "Workplace",
+      "target": "Detection 25 → 6 min; resolution 3 h → 50 min; nine postmortems.",
+      "path": "Instrument a lab; join actual incident rotation and measure only real incident data.",
+      "ids": [
+        "T26",
+        "T31"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Delivery quality & mentoring",
+      "type": "Workplace",
+      "target": "Weekly → 15 deployments/week; failure rate 14% → 5%; four mentored, two promoted.",
+      "path": "Introduce contracts/tests and document actual delivery and mentoring outcomes.",
+      "ids": [
+        "T22",
+        "T32",
+        "T33"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "Shipment event streaming",
+      "type": "Workplace",
+      "target": "40 clients, 6,000 daily users, 3M daily Kafka events; API traffic −70%.",
+      "path": "Build synthetic SSE console; past employment and client figures cannot be recreated retrospectively.",
+      "ids": [
+        "T08",
+        "T13",
+        "T29"
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "React design system",
+      "type": "Workplace",
+      "target": "45 components, five teams, WCAG 2.1 AA core flows.",
+      "path": "Build accessible components; measure real adoption and audit scope separately.",
+      "ids": [
+        "T16",
+        "T17",
+        "T34"
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Carrier integration reliability",
+      "type": "Workplace",
+      "target": "Errors 2.1% → 0.3%; 200k-row imports 12 → under 3 min.",
+      "path": "Recreate async import and fault tolerance; collect actual integration metrics if work opportunity exists.",
+      "ids": [
+        "T12",
+        "T30"
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Cloud migration & CI",
+      "type": "Workplace",
+      "target": "Four services to Java 17/Spring Boot 3/EKS; CI 18 → 7 min, coverage 48 → 78%.",
+      "path": "Practice migration/deployment; baseline CI and coverage in actual approved repos.",
+      "ids": [
+        "T23",
+        "T24",
+        "T25",
+        "T33"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Early-career full-stack experience",
+      "type": "Workplace",
+      "target": "Insurance portal, eight jQuery rewrites, Spring REST and 60+ production defects.",
+      "path": "Use your genuine historical experience instead. No invented employer, dates, domain or issue counts.",
+      "ids": [
+        "T02",
+        "T07",
+        "T39"
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "LedgerLoop",
+      "type": "Portfolio",
+      "target": "Outbox, saga, idempotency, 2,000 events/s, fault injection and traced settlement.",
+      "path": "Publish code, test scripts, hardware and measured results; replace target with actual benchmark.",
+      "ids": [
+        "T09",
+        "T10",
+        "T11",
+        "T14",
+        "T26",
+        "T35"
+      ]
+    },
+    {
+      "id": "C14",
+      "name": "Gridline",
+      "type": "Portfolio",
+      "target": "100,000 rows at 60 fps, 14 KB core, NVDA/VoiceOver, PR tests.",
+      "path": "Publish benchmark methodology and exact screen readers tested; claim only achieved results.",
+      "ids": [
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T35"
+      ]
+    },
+    {
+      "id": "C15",
+      "name": "Gatekeep",
+      "type": "Portfolio",
+      "target": "OAuth/OIDC BFF, refresh rotation, RBAC/ABAC, rate limiting and isolation tests.",
+      "path": "Publish threat model, policy matrix and reproducible negative security tests.",
+      "ids": [
+        "T19",
+        "T20",
+        "T21",
+        "T35"
+      ]
+    }
+  ]
+}

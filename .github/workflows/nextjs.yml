@@ -1,0 +1,62 @@
+name: SpringPath CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        base: ['', '/Spring-Path']
+    env:
+      BASE_PATH: ${{ matrix.base }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify navigation and progress in the exported app
+        run: |
+          node qa/serve.mjs &
+          trap 'kill $!' EXIT
+          curl --retry 5 --retry-connrefused -fsS "http://127.0.0.1:8767$BASE_PATH/" >/dev/null
+          npm run test:ci
+      - uses: actions/upload-pages-artifact@v4
+        if: matrix.base == '/Spring-Path' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: out
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified SpringPath export
+        id: deployment
+        uses: actions/deploy-pages@v4
