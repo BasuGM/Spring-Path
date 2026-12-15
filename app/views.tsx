@@ -24,6 +24,7 @@ import {
   Target,
   Flag,
 } from "lucide-react";
+import { Select } from "./select";
 import { Button } from "./ui";
 import { useApp } from "../lib/store";
 import {
@@ -56,7 +57,7 @@ function Title({
     <div className="between title">
       <div>
         <h1>{name}</h1>
-        <p>{sub}</p>
+        <p className={name === "Overview" ? "lead" : undefined}>{sub}</p>
       </div>
       {children}
     </div>
@@ -154,7 +155,7 @@ export function Overview() {
         <section className="panel hero">
           <Mountain />
           <div className="stack relative">
-            <div className="row">
+            <div className="row eyebrow">
               <Flag />
               {s.pin && next?.id === s.pin ? "Pinned task" : "Next action"}
             </div>
@@ -179,22 +180,24 @@ export function Overview() {
                       Open task <ArrowRight />
                     </Link>
                   </Button>
-                  <label className="pick row">
-                    <Pin />
-                    Change focus
-                    <select
-                      aria-label="Change focus"
-                      value={s.pin || ""}
-                      onChange={(e) => save({ pin: e.target.value || null })}
-                    >
-                      <option value="">Automatic</option>
-                      {left.map((t) => (
-                        <option value={t.id} key={t.id}>
-                          {t.id} {t.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <Select
+                    label="Change focus"
+                    action={
+                      <>
+                        <Pin />
+                        Change focus
+                      </>
+                    }
+                    value={s.pin || "Automatic"}
+                    options={[
+                      "Automatic",
+                      ...left.map((t) => ({
+                        value: t.id,
+                        text: t.id + " " + t.name,
+                      })),
+                    ]}
+                    set={(id) => save({ pin: id === "Automatic" ? null : id })}
+                  />
                 </div>
               </>
             ) : (
@@ -337,29 +340,6 @@ export function Overview() {
     </>
   );
 }
-function Select({
-  label,
-  value,
-  options,
-  set,
-}: {
-  label: string;
-  value: string;
-  options: readonly string[];
-  set: (v: string) => void;
-}) {
-  return (
-    <select
-      aria-label={label}
-      value={value}
-      onChange={(e) => set(e.target.value)}
-    >
-      {options.map((o) => (
-        <option key={o}>{o}</option>
-      ))}
-    </select>
-  );
-}
 function Editor({ id }: { id: string }) {
   const { s, save } = useApp(),
     claim = id.startsWith("C"),
@@ -465,7 +445,7 @@ export function Roadmap() {
         name="Roadmap"
         sub="Six phases of engineering practice and workplace ownership."
       >
-        <span className="chip">
+        <span className="progress-total">
           {p.done} / 39 done · {p.hours}h left
         </span>
       </Title>
@@ -484,19 +464,28 @@ export function Roadmap() {
           label="Phase"
           options={["All phases", ...phases.map((f) => f.name)]}
           value={phase}
-          set={setPhase}
+          set={(v) => {
+            expand("");
+            setPhase(v);
+          }}
         />
         <Select
           label="Track"
           options={["All tracks", ...tracks]}
           value={track}
-          set={setTrack}
+          set={(v) => {
+            expand("");
+            setTrack(v);
+          }}
         />
         <Select
           label="Status"
           options={["All statuses", ...statuses]}
           value={status}
-          set={setStatus}
+          set={(v) => {
+            expand("");
+            setStatus(v);
+          }}
         />
         <Button
           variant="ghost"
@@ -573,7 +562,9 @@ export function Roadmap() {
                       .map((c) => (
                         <Link
                           className="tasklink"
-                          key={"id" in c ? "claim:" + c.id : "project:" + c.name}
+                          key={
+                            "id" in c ? "claim:" + c.id : "project:" + c.name
+                          }
                           href={
                             "id" in c
                               ? "/evidence/#" + c.id
@@ -612,7 +603,7 @@ export function Skills() {
         ]}
       />
       <details className="panel groupbox">
-        <summary>
+        <summary className="minor">
           Proficiency rubric
           <ChevronDown />
         </summary>
@@ -646,7 +637,7 @@ export function Skills() {
             {list.map((k) => {
               const value = s.scores[k.id] || 0;
               return (
-                <div key={k.id} className="skill row">
+                <div key={k.id} className="skill row" data-assessed={value > 0}>
                   <b className="grow">{k.name}</b>
                   <div className="steps" aria-hidden>
                     {[1, 2, 3, 4].map((i) => (
@@ -706,7 +697,7 @@ export function Projects() {
                 </h2>
                 <p>{p.goal}</p>
               </div>
-              <div>
+              <div className="progress-total">
                 {m.done} / {m.total} milestones
                 <Bar value={m.percent} />
               </div>
@@ -794,7 +785,7 @@ export function Evidence() {
         impact, employment history, promotions, incident counts or independent
         audits. Replace or omit unsupported claims.
       </p>
-      <div className="row flex-wrap my-6">
+      <div className="row flex-wrap my-6 claim-filters">
         {["All", "Workplace", "Portfolio", "Unverified", "Verified"].map(
           (t) => (
             <Button
@@ -808,7 +799,7 @@ export function Evidence() {
           ),
         )}
       </div>
-      <section className="panel groupbox">
+      <section className="panel groupbox claims">
         {!list.length && <p>No matching claims.</p>}
         {list.map((c) => (
           <details key={c.id} id={c.id}>

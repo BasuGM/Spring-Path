@@ -1,3 +1,4 @@
+import { choose } from "./choose.mjs";
 import { chromium, webkit, firefox } from "playwright";
 import assert from "node:assert/strict";
 const base = `http://127.0.0.1:${process.env.PORT || 8767}${process.env.BASE_PATH || ""}/`;
@@ -35,9 +36,9 @@ for (const engine of process.env.CHROMIUM_ONLY
     await seen("613h");
     await label("Weekly capacity").press("ArrowRight");
     await seen("56");
-    await label("Change focus").selectOption("T09");
+    await choose(p, "Change focus", /^T09 /);
     await click("Open task");
-    await label("T09 status").selectOption("Done");
+    await choose(p, "T09 status", "Done");
     await p.locator("#T09 textarea").fill("Test artifact");
     await p.reload();
     await label("T09 status").waitFor();
@@ -46,18 +47,18 @@ for (const engine of process.env.CHROMIUM_ONLY
       "Test artifact",
     );
     await label("Search tasks").fill("T09");
-    await label("Track").selectOption("Java");
+    await choose(p, "Track", "Java");
     await seen("No tasks match these filters.");
     await click("Clear filters");
     await nav("Projects");
     await seen("1 / 9 milestones");
     await nav("Skills");
-    await label("React 19 / Next.js").selectOption("Independent");
+    await choose(p, "React 19 / Next.js", "Independent");
     await p.reload();
     await seen("1 / 37");
     await nav("Evidence");
     await p.locator("#C01 summary").click();
-    await label("C01 status").selectOption("Verified");
+    await choose(p, "C01 status", "Verified");
     await seen("Missing evidence");
     await label("Evidence notes")
       .filter({ visible: true })
@@ -94,7 +95,7 @@ for (const engine of process.env.CHROMIUM_ONLY
       assert.deepEqual(await state(), before);
       await p.keyboard.press("Escape");
       await p.goto(base + "roadmap/?task=T22");
-      await label("T22 status").selectOption("Done");
+      await choose(p, "T22 status", "Done");
       await nav("Projects");
       await p.getByText("1 / 5 milestones", { exact: true }).first().waitFor();
       assert.equal(

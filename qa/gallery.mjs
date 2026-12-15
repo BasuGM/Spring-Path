@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import AxeBuilder from "@axe-core/playwright";
+const base = `http://127.0.0.1:${process.env.PORT || 8767}${process.env.BASE_PATH || ""}/`;
 const b = await chromium.launch();
 const errors = [];
 await Promise.all(
@@ -18,7 +18,7 @@ await Promise.all(
       });
       for (const filled of [true]) {
         await p.goto(
-          "http://127.0.0.1:8768/Spring-Path/" +
+          base +
             (name === "overview" ? "" : name + "/"),
         );
         if (filled)

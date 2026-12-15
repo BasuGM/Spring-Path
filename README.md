@@ -116,7 +116,7 @@ npm run build
 npm run preview
 ```
 
-In another terminal, run `npm run test:ci` for Chromium interactions and `node qa/edges.mjs` for edge cases. Generate the fresh and populated screenshot matrix with `node qa/screens.mjs`. Use `python3 qa/sheets.py` with Pillow for contact sheets.
+In another terminal, run `npm run test:ci` for Chromium interactions and `node qa/edges.mjs` for edge cases. Generate the fresh and populated screenshot matrix with `node qa/screens.mjs`. Use `python3 qa/sheets.py` with Pillow for contact sheets. Run `node qa/gallery.mjs` against the same preview to refresh the five README images using isolated sample progress.
 
 [SpringPath CI](.github/workflows/nextjs.yml) verifies both the root export and the GitHub Pages project path on pull requests and pushes to main. Once both checks pass on main, the deploy job publishes the tested project-path artifact. Select **GitHub Actions** as the Pages source in repository settings.
 

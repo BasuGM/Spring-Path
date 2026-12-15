@@ -1,3 +1,4 @@
+import { choose } from "./choose.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const browser = await chromium.launch();
@@ -23,11 +24,11 @@ try {
   await page.keyboard.press("Enter");
   await page.locator("#T15 textarea").waitFor();
   await page.getByText("Pin next").filter({ visible: true }).click();
-  await page.getByLabel("T15 status").selectOption("Blocked");
+  await choose(page, "T15 status", "Blocked");
   await page.goto(root);
   await page.getByText("Pinned task").waitFor();
   await page.goto(root + "evidence/#C01");
-  await page.getByLabel("C01 status").selectOption("Verified");
+  await choose(page, "C01 status", "Verified");
   await page.locator("#C01 textarea").fill("source");
   await page.getByText("1 / 15").waitFor();
   await page.locator("#C01 textarea").fill(" ");
