@@ -1,9 +1,9 @@
 @import "tailwindcss";
 :root {
-  --radius-panel: 10px;
-  --radius-menu: 8px;
-  --radius-control: 6px;
-  --radius-small: 4px;
+  --radius-panel: 6px;
+  --radius-menu: 5px;
+  --radius-control: 4px;
+  --radius-small: 2px;
   --panel-pad: 24px;
   --feature-pad: 32px;
   --section-gap: 48px;
@@ -444,7 +444,7 @@ h3 {
 .bar {
   height: 8px;
   background: var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius-small);
   overflow: hidden;
   margin: 8px 0;
 }
@@ -610,7 +610,7 @@ summary .chip {
   height: 16px;
   width: 8px;
   background: var(--line);
-  border-radius: 2px;
+  border-radius: var(--radius-small);
 }
 .steps .filled {
   background: var(--ink);
